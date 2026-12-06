@@ -5,9 +5,12 @@ import tn.esprit.autolocapi.domain.Employe;
 import java.util.List;
 
 public interface IEmployeService {
-    public Employe ajouterEmploye(Employe employe);
-    public Employe modifierEmploye(Employe employe);
-    public Employe getEmployeById(Long id);
-    public void supprimerEmployeById(Long id);
+    Employe ajouterEmploye(Employe employe);
+    Employe modifierEmploye(Employe employe);
+    Employe getEmployeById(Long id);
+    void supprimerEmployeById(Long id);
     List<Employe> getAllEmployes();
+
+    Employe desaffecterEmploye(Long idEmploye);
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }

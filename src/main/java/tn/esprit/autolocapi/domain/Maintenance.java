@@ -1,5 +1,6 @@
 package tn.esprit.autolocapi.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,6 +30,7 @@ public class Maintenance {
     @Column(nullable = false, length = 255)
     private String description;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "vehicule_id")
     private Vehicule vehicule;

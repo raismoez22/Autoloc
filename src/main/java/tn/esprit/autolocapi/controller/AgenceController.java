@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Agence;
 import tn.esprit.autolocapi.service.IAgenceService;
 
+import java.util.List;
+
 @RestController
 @AllArgsConstructor
 @RequestMapping("/agences")
@@ -34,5 +36,13 @@ public class AgenceController {
     @GetMapping("/getAllAgences")
     public java.util.List<Agence> getAllAgences() {
         return agenceService.getAllAgences();
+    }
+    @PostMapping("/ajouterAgenceEtAffecterVehicules")
+    public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
+        return agenceService.ajouterAgenceEtAffecterVehicules(agence);
+    }
+    @GetMapping("/getAgencesByNomEndingWith")
+    public List<Agence> getAgencesByNomEndingWith(@RequestParam String fin) {
+        return agenceService.getAgencesByNomEndingWith(fin);
     }
 }
