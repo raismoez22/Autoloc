@@ -10,4 +10,5 @@ public interface IContratService {
     public Contrat getContratById(Long id);
     public void supprimerContratById(Long id);
     List<Contrat> getAllContrats();
+
 }
